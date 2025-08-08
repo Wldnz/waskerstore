@@ -1,9 +1,10 @@
 import { PrismaClient } from "@prisma/client";
 
 import { BaseTransactionResponse } from "@/model/Model";
+import ConnectionPrisma from "@/utils/prismaInstance";
 
 export async function POST(req : Request){
-    const prisma = new PrismaClient();
+    const prisma = ConnectionPrisma();
     const result : BaseTransactionResponse  = await req.json();
     const status  = result.transaction_status === "capture" || result.transaction_status === "settlement"? "success" : result.transaction_status
     try{

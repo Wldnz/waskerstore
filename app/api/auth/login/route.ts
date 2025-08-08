@@ -1,13 +1,12 @@
-import { PrismaClient } from "@prisma/client";
+import ConnectionPrisma from "@/utils/prismaInstance";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 
 export async function POST(req : Request){
-    const prisma = new PrismaClient();
+    const prisma = ConnectionPrisma();
     const formData = await req.formData();
     const email = formData.get("email");
     const password = formData.get("password");
-    console.log(formData);
     if(!email || !password) return createResponse("FAILED WHEN VERIFIED DATA",201);
     const user = await prisma.user.findFirst({
         where : {
@@ -18,6 +17,7 @@ export async function POST(req : Request){
 
     if(!user) return createResponse("FAILED WHEN VERIFIED DATA",404);
     redirect(process.env.NEXT_PUBLIC_ROOT_URL as string);
+    prisma.$disconnect();
     return createResponse("VERIFIED DATA SUCCESSS!!!!",200);
 }
 

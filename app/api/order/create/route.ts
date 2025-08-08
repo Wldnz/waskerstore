@@ -1,5 +1,5 @@
 import { CheckOrder } from "@/model/Model";
-import { PrismaClient } from "@prisma/client";
+import ConnectionPrisma from "@/utils/prismaInstance";
 import midtransClient from "midtrans-client";
 
 type BodyProps = {
@@ -9,7 +9,7 @@ type BodyProps = {
 
 
 export async function POST(req : Request){
-    const prisma = new PrismaClient();
+    const prisma = ConnectionPrisma();
     const snap = createSnap();
     try{
         const {order_id,orderedItem : order} : BodyProps = await req.json(); //{order_id,total_price,email}

@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import ConnectionPrisma from "@/utils/prismaInstance";
 import { NextRequest } from "next/server";
 
 export async function GET(req : NextRequest){
@@ -6,7 +6,7 @@ export async function GET(req : NextRequest){
 
     if(!params_game) return Response.json({isSuccess : "false"},{status : 404})
 
-    const prisma =  new PrismaClient(); 
+    const prisma =  ConnectionPrisma(); 
 
 
     const game = await prisma.games.findFirst({

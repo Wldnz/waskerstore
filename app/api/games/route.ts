@@ -1,7 +1,7 @@
-import { PrismaClient } from "@prisma/client";
+import ConnectionPrisma from "@/utils/prismaInstance";
 
 export async function GET(){
-    const prisma = new PrismaClient();
+    const prisma = ConnectionPrisma();
     const games = await prisma.games.findMany();
     return Response.json(games);
 }

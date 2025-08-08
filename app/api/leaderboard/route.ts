@@ -1,9 +1,10 @@
-import { PrismaClient } from "@prisma/client";
-import { NextRequest } from "next/server";
+import ConnectionPrisma from "@/utils/prismaInstance";
+
+
 
 
 export async function GET(){
-    const prisma = new PrismaClient();
+    const prisma = ConnectionPrisma();
 
    try{
         const data = await prisma.user.findMany({
