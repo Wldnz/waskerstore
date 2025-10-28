@@ -36,7 +36,6 @@ export default function Game(){
     useEffect(() => {
         const fetching = async() => {
             const data = await (await fetch(`${process.env.NEXT_PUBLIC_API_URL}/game?game=${params.game}`)).json();
-            console.log(`${process.env.NEXT_PUBLIC_API_URL}api/game?game=${params.game}`);
             if(data.isSuccess)setCurrentGame(data);
         }
         fetching();
@@ -216,8 +215,7 @@ function handleOrderTransaction(orderedItem : CheckOrder){
             const data = await sendPost("/order/create",{order_id : `order-${(new Date().getTime() * 1000).toString()}`,orderedItem});
             const responese = await data.json();
             if(responese.isSuccess)payUsingToken(responese.transaction.token);
-            else console.log("Failed When Create Transaction\n" + responese.error );
-        }catch(err){console.log(`There Something an Error \n${err}`)}
+        }catch(err){}
     }
     startTransaction(orderedItem);
 }

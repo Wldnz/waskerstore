@@ -35,7 +35,7 @@ export async function POST(req : Request){
         const response = createSuccessResponse("Success Make Order",200,{order_id,token : transaction.token, total_price : order.item.price,redirect_url : transaction.redirect_url},true);
         return Response.json(response);
     }catch(error){
-        console.log(error);
+        console.error(error);
         return Response.json({ error: "Something Happened!",isSuccess : false }, { status: 500 });;
     }
 }

@@ -9,7 +9,6 @@ export async function GET(req : NextRequest){
     const order_id = req.nextUrl.searchParams.get("order_id");
     if(!order_id) return Response.json({message : "please provide order id!",isSuccess : false}, {status : 404});
     const transaction = await checkTransaction(prisma,order_id);
-    console.log(transaction);
     return Response.json(transaction);
 }
 
@@ -27,8 +26,6 @@ const checkTransaction = async(prisma : PrismaClient,id : string) => {
       });
       return transaction;
   }catch(err){
-      console.log("ada error!");
-      console.log(err);
       return false
   }
 }

@@ -14,8 +14,6 @@ type Game = {
 };
 
 export default function Games(){
-    // const router = useRouter();
-    // console.log(router.);
     const [games,setGames] = useState<Game[]>();
     useEffect(() => {
         const fetching = async() => {

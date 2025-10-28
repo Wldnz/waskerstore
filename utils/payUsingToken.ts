@@ -40,8 +40,6 @@ export default function payUsingToken(token :string){
 }
 
 const handleResponse = async(result : BaseTransactionResponse) => {;
-    console.log(result);
-    console.log("status : " + result.transaction_status)
     try{
         const data = await sendPost("/transaction",result);
     }catch(error){
