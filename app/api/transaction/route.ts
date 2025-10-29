@@ -21,7 +21,6 @@ export async function POST(req : Request){
         }
         return Response.json({messagce : "Success Creating Or Updating Transaction"},{status : 200})
     }catch(err){
-        console.log("ada error\n" + err)
     } 
 }
 
@@ -33,7 +32,6 @@ const checkOrder = async(prisma : PrismaClient,order_id : string) => {
         if(order) return order;
         else return false
     }catch(err){
-        console.log("ada error!");
         return false
     }
 }

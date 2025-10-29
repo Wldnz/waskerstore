@@ -40,11 +40,9 @@ export default function ORDER_ID(){
             const result = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/order/check?order_id=${order_id}`);
             
             const data : props = await result.json();
-            console.log(data)
             setIsFound(data.status? true : true);
             setTransaction(data);
           } catch (err) {
-            console.log(err);
           }
         };
         check_orderID();

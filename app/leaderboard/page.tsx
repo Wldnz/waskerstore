@@ -21,7 +21,6 @@ export default function Leaderboard(){
     useEffect(() => {
         const fetching = async() => {
             const data = await (await fetch(`${process.env.NEXT_PUBLIC_API_URL}/leaderboard`)).json();
-            console.log(data);
             if(data.isSuccess) setUsers(data.data);
         }
         fetching();

@@ -15,9 +15,6 @@ type PendingTransactionResponse = BaseTransactionResponse & {
 type ErrorTransactionResponse = BaseTransactionResponse & {
     transaction_status: "failure" | "deny" | "expire" | "cancel";
 };
-  
-
-  
 
 export default function payUsingToken(token :string){
     window.snap.pay(token,{
@@ -40,8 +37,6 @@ export default function payUsingToken(token :string){
 }
 
 const handleResponse = async(result : BaseTransactionResponse) => {;
-    console.log(result);
-    console.log("status : " + result.transaction_status)
     try{
         const data = await sendPost("/transaction",result);
     }catch(error){
